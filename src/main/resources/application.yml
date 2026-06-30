@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: inventory-management-api
+  datasource:
+    url: jdbc:oracle:thin:@//192.168.0.105:1521/librarypdb
+#    url: jdbc:oracle:thin:@//localhost:1521/librarypdb
+    username: lms
+    password: lms
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+        format_sql: true
+
+server:
+  port: 8084
+
+logging:
+  level:
+    org.hibernate.SQL: debug
