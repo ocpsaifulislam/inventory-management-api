@@ -1,4 +1,7 @@
-package com.example.inventory.stock;
+package com.example.inventory.dto;
+
+import com.example.inventory.entity.StockMovement;
+import com.example.inventory.entity.StockMovementType;
 
 import java.time.OffsetDateTime;
 

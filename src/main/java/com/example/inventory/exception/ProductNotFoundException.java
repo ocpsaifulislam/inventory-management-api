@@ -1,4 +1,4 @@
-package com.example.inventory.product;
+package com.example.inventory.exception;
 
 public class ProductNotFoundException extends RuntimeException {
 

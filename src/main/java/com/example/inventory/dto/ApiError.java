@@ -1,4 +1,4 @@
-package com.example.inventory.common;
+package com.example.inventory.dto;
 
 import java.time.OffsetDateTime;
 import java.util.Map;

@@ -1,4 +1,4 @@
-package com.example.inventory.stock;
+package com.example.inventory.dto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

@@ -1,5 +1,6 @@
-package com.example.inventory.product;
+package com.example.inventory.repository;
 
+import com.example.inventory.entity.Product;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;

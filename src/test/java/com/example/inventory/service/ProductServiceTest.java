@@ -1,7 +1,11 @@
-package com.example.inventory.product;
+package com.example.inventory.service;
 
-import com.example.inventory.stock.StockMovement;
-import com.example.inventory.stock.StockMovementRepository;
+import com.example.inventory.dto.ProductResponse;
+import com.example.inventory.entity.Product;
+import com.example.inventory.entity.StockMovement;
+import com.example.inventory.exception.InsufficientStockException;
+import com.example.inventory.repository.ProductRepository;
+import com.example.inventory.repository.StockMovementRepository;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;

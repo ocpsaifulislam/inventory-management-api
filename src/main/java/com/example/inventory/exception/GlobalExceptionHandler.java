@@ -1,8 +1,6 @@
-package com.example.inventory.common;
+package com.example.inventory.exception;
 
-import com.example.inventory.product.DuplicateSkuException;
-import com.example.inventory.product.InsufficientStockException;
-import com.example.inventory.product.ProductNotFoundException;
+import com.example.inventory.dto.ApiError;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;

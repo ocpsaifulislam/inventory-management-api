@@ -1,4 +1,6 @@
-package com.example.inventory.product;
+package com.example.inventory.entity;
+
+import com.example.inventory.exception.InsufficientStockException;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
