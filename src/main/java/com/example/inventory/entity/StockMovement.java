@@ -1,6 +1,4 @@
-package com.example.inventory.stock;
-
-import com.example.inventory.product.Product;
+package com.example.inventory.entity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

@@ -1,4 +1,4 @@
-package com.example.inventory.stock;
+package com.example.inventory.entity;
 
 public enum StockMovementType {
     STOCK_IN,

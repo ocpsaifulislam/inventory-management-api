@@ -1,9 +1,18 @@
-package com.example.inventory.product;
+package com.example.inventory.service;
 
-import com.example.inventory.stock.StockMovement;
-import com.example.inventory.stock.StockMovementRepository;
-import com.example.inventory.stock.StockMovementResponse;
+import com.example.inventory.dto.CreateProductRequest;
+import com.example.inventory.dto.ProductResponse;
+import com.example.inventory.dto.StockMovementResponse;
+import com.example.inventory.dto.StockResponse;
+import com.example.inventory.entity.Product;
+import com.example.inventory.entity.StockMovement;
+import com.example.inventory.exception.DuplicateSkuException;
+import com.example.inventory.exception.ProductNotFoundException;
+import com.example.inventory.repository.ProductRepository;
+import com.example.inventory.repository.StockMovementRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,6 +29,7 @@ public class ProductService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = {"products", "productList", "productStock", "stockMovements"}, allEntries = true)
     public ProductResponse createProduct(CreateProductRequest request) {
         String sku = request.sku().trim();
         if (productRepository.existsBySkuIgnoreCase(sku)) {
@@ -30,6 +40,7 @@ public class ProductService {
         return ProductResponse.from(productRepository.save(product));
     }
 
+    @Cacheable(cacheNames = "productList")
     public List<ProductResponse> getProducts() {
         return productRepository.findAll()
                 .stream()
@@ -37,15 +48,18 @@ public class ProductService {
                 .toList();
     }
 
+    @Cacheable(cacheNames = "products", key = "#id")
     public ProductResponse getProduct(Long id) {
         return ProductResponse.from(findProduct(id));
     }
 
+    @Cacheable(cacheNames = "productStock", key = "#id")
     public StockResponse getStock(Long id) {
         return StockResponse.from(findProduct(id));
     }
 
     @Transactional
+    @CacheEvict(cacheNames = {"products", "productList", "productStock", "stockMovements"}, allEntries = true)
     public ProductResponse stockIn(Long id, int quantity, String remarks) {
         Product product = findProductForUpdate(id);
         product.addStock(quantity);
@@ -54,6 +68,7 @@ public class ProductService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = {"products", "productList", "productStock", "stockMovements"}, allEntries = true)
     public ProductResponse stockOut(Long id, int quantity, String remarks) {
         Product product = findProductForUpdate(id);
         product.removeStock(quantity);
@@ -61,6 +76,7 @@ public class ProductService {
         return ProductResponse.from(product);
     }
 
+    @Cacheable(cacheNames = "stockMovements", key = "#id")
     public List<StockMovementResponse> getStockMovements(Long id) {
         if (!productRepository.existsById(id)) {
             throw new ProductNotFoundException(id);

@@ -1,4 +1,6 @@
-package com.example.inventory.product;
+package com.example.inventory.dto;
+
+import com.example.inventory.entity.Product;
 
 import java.time.OffsetDateTime;
 

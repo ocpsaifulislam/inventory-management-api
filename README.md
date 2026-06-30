@@ -8,6 +8,8 @@ Spring Boot REST API for product inventory with stock-in, stock-out, current sto
 - Gradle
 - Spring Boot 4.1.0
 - Spring Data JPA
+- Spring Data Redis Cache
+- Swagger/OpenAPI
 - Oracle Database 19c
 - Oracle JDBC `ojdbc17`
 
@@ -31,6 +33,47 @@ $env:DB_USERNAME="lms"
 $env:DB_PASSWORD="lms"
 ```
 
+## Redis Cache Configuration
+
+Redis is used only for API response caching. Oracle remains the persistent database.
+
+Default Redis settings:
+
+```yml
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+```
+
+Override when needed:
+
+```powershell
+$env:REDIS_HOST="localhost"
+$env:REDIS_PORT="6379"
+$env:CACHE_TTL="10m"
+```
+
+Start Redis with Docker:
+
+```powershell
+docker compose -f docker-compose.redis.yml up -d
+```
+
+Cached endpoints:
+
+- `GET /api/products`
+- `GET /api/products/{id}`
+- `GET /api/products/{id}/stock`
+- `GET /api/products/{id}/stock-movements`
+
+Cache is cleared after product creation, stock-in, and stock-out operations.
+
 ## Run
 
 ```powershell
@@ -38,6 +81,20 @@ gradle bootRun
 ```
 
 The API runs on `http://localhost:8080`.
+
+## Swagger UI
+
+Open Swagger UI:
+
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+OpenAPI JSON:
+
+```text
+http://localhost:8080/api-docs
+```
 
 ## Endpoints
 
